@@ -1,0 +1,37 @@
+{
+  "name": "agentkit-workspace",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "rename": "bun run scripts/rename.ts",
+    "format": "oxfmt . --write",
+    "format:check": "oxfmt . --check",
+    "lint": "oxlint . --deny-warnings",
+    "lint:fix": "oxlint . --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run test",
+    "build": "bun run build:core && bun run build:cli && bun run build:local-mcp",
+    "build:core": "bun run --filter @your-scope/agentkit-core build",
+    "build:cli": "bun run --filter @your-scope/agentkit build",
+    "build:local-mcp": "bun run --filter @your-scope/agentkit-mcp build",
+    "dev:cli": "bun --conditions=source run packages/cli/src/index.ts",
+    "dev:local-mcp": "bun --conditions=source run packages/local-mcp/src/index.ts",
+    "dev:remote-mcp": "bun --conditions=source run apps/remote-mcp/src/index.ts",
+    "release:pack:core": "bun run --filter @your-scope/agentkit-core pack:dry",
+    "release:pack:cli": "bun run --filter @your-scope/agentkit pack:dry",
+    "release:pack:local-mcp": "bun run --filter @your-scope/agentkit-mcp pack:dry"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^25.9.2",
+    "oxfmt": "^0.53.0",
+    "oxlint": "^1.68.0",
+    "tsdown": "^0.22.2",
+    "typescript": "^6.0.3"
+  }
+}

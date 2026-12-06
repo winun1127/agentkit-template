@@ -1,0 +1,19 @@
+{
+  "name": "agentkit-remote-mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "bun --conditions=source run src/index.ts"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.8.2",
+    "@clerk/mcp-tools": "^0.5.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@your-scope/agentkit-core": "workspace:*",
+    "hono": "^4.12.23"
+  }
+}

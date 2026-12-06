@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentkit": {
+      "command": "bun",
+      "args": ["--conditions=source", "run", "packages/local-mcp/src/index.ts"],
+      "env": {
+        "AGENTKIT_API_KEY": "<api-key>"
+      }
+    }
+  }
+}
